@@ -1,0 +1,30 @@
+{% if error %}
+<div class="layout layout--col layout--center">
+  <span class="description text--center">{{ error }}</span>
+</div>
+{% else %}
+<div class="layout layout--col layout--center gap--xsmall">
+  {% if game %}
+  {% if game.state == "pre" %}
+  <span class="title" data-clamp="1">{{ game.us.abbr }} {{ game.opp_label }}</span>
+  <span class="value value--small">{{ game.when }}</span>
+  <span class="label label--small">in {{ game.countdown }}{% if game.tv != "" %} · {{ game.tv }}{% endif %}</span>
+  {% else %}
+  <div class="flex flex--row gap--small" style="align-items: baseline;">
+    <span class="title">{{ game.us.abbr }}</span>
+    <span class="value value--large value--tnums">{{ game.us.score }}-{{ game.them.score }}</span>
+    <span class="title">{{ game.them.abbr }}</span>
+  </div>
+  <span class="label label--small {% if game.state == 'in' %}label--inverted{% else %}label--outline{% endif %}">{{ game.status }}{% if game.result %} · {{ game.result }}{% endif %}</span>
+  {% if next_game %}<span class="label label--small" data-clamp="1">Next {{ next_game.opp_label }} · {{ next_game.when }}</span>{% endif %}
+  {% endif %}
+  {% else %}
+  <span class="title">No games scheduled</span>
+  {% endif %}
+</div>
+{% endif %}
+
+<div class="title_bar">
+  <span class="title">{{ team.abbr | default: title }}</span>
+  <span class="instance">{{ team.record }}{% if form != "" %} · {{ form }}{% endif %}</span>
+</div>

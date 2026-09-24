@@ -1,0 +1,59 @@
+{% if error %}
+<div class="layout layout--col layout--center">
+  <span class="description text--center">{{ error }}</span>
+</div>
+{% else %}
+<div class="layout layout--row gap--medium">
+  <div class="flex flex--col gap--xsmall" style="width: 40%; flex-shrink: 0; justify-content: center;">
+    {% if game %}
+    {% if game.state == "pre" %}
+    <span class="label label--small">Next · {{ game.label }}</span>
+    <span class="title" data-clamp="1">{{ game.opp_label }}</span>
+    <span class="value value--small">{{ game.when }}</span>
+    <span class="label label--small" data-clamp="1">in {{ game.countdown }}{% if game.tv != "" %} · {{ game.tv }}{% endif %}</span>
+    {% if game.us.probable %}<span class="description" data-clamp="1">{{ game.us.probable.name }} vs {{ game.them.probable.name | default: "TBD" }}</span>
+    {% elsif game.odds %}<span class="description" data-clamp="1">{{ game.odds }}</span>{% endif %}
+    {% else %}
+    <span class="label label--small {% if game.state == 'in' %}label--inverted{% endif %}">{{ game.status }}{% if game.result %} · {{ game.result }}{% endif %}</span>
+    <div class="flex flex--row gap--small" style="align-items: baseline;">
+      <span class="title">{{ game.us.abbr }}</span>
+      <span class="value value--large value--tnums">{{ game.us.score }}-{{ game.them.score }}</span>
+      <span class="title">{{ game.them.abbr }}</span>
+    </div>
+    {% if game.bases %}
+    <span class="description" data-clamp="1">{% if game.bases.count %}{{ game.bases.count }}, {{ game.bases.outs }} out · {% endif %}on: {% if game.bases.first %}1st {% endif %}{% if game.bases.second %}2nd {% endif %}{% if game.bases.third %}3rd{% endif %}{% unless game.bases.first or game.bases.second or game.bases.third %}none{% endunless %}</span>
+    {% elsif game.situation %}
+    <span class="description" data-clamp="1">{% if game.situation.possession %}{{ game.situation.possession }} · {% endif %}{{ game.situation.text }}</span>
+    {% elsif next_game %}
+    <span class="description" data-clamp="1">Next: {{ next_game.opp_label }} · {{ next_game.when }}</span>
+    {% endif %}
+    {% endif %}
+    {% else %}
+    <span class="title">No games scheduled</span>
+    {% endif %}
+  </div>
+
+  <div class="flex flex--col gap--small" style="flex: 1; min-width: 0; justify-content: center;">
+    <div class="grid grid--cols-7 gap--xsmall">
+      {% for g in schedule_window %}
+      <div class="flex flex--col" style="align-items: center; border-radius: 6px; {% if g.is_focus %}border: 2px solid black;{% endif %}">
+        <span class="title title--small">{% if g.is_bye %}BYE{% else %}{% if g.home_away == "@" %}@{% endif %}{{ g.opp }}{% endif %}</span>
+        {% if g.outcome %}
+        <span class="label label--small {% if g.outcome == 'W' %}label--inverted{% else %}label--outline{% endif %}">{{ g.outcome }}</span>
+        {% else %}
+        <span class="label label--small">{{ g.date | default: "&nbsp;" }}</span>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    {% if news.size > 0 %}
+    <span class="description" data-clamp="1">{{ news[0].headline }}</span>
+    {% endif %}
+  </div>
+</div>
+{% endif %}
+
+<div class="title_bar">
+  <span class="title">{{ team.name | default: title }}</span>
+  <span class="instance">{{ team.record }}{% if team.standing != "" %} · {{ team.standing }}{% endif %}</span>
+</div>

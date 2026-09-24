@@ -1,0 +1,5 @@
+# Copy to .dev.vars for `npm run dev`. In production set these with
+# `npx wrangler secret put ACCESS_KEY` (or in the Cloudflare dashboard).
+
+# Optional: require ?key=<value> on /team so only your TRMNL can use it.
+ACCESS_KEY=

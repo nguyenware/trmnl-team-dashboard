@@ -1,0 +1,59 @@
+{% if error %}
+<div class="layout layout--col layout--center">
+  <span class="description text--center">{{ error }}</span>
+</div>
+{% else %}
+<div class="layout layout--col gap--small">
+  {% if game %}
+  <div class="flex flex--col gap--xsmall" style="align-items: center;">
+    <span class="label label--small {% if game.state == 'in' %}label--inverted{% endif %}">{% if game.state == "pre" %}Next{% else %}{{ game.status }}{% endif %}{% if game.label != "" %} · {{ game.label }}{% endif %}</span>
+    {% if game.state == "pre" %}
+    <span class="title">{{ game.us.abbr }} {{ game.opp_label }}</span>
+    <span class="value value--small">{{ game.when }}</span>
+    <span class="label label--small">in {{ game.countdown }}{% if game.tv != "" %} · {{ game.tv }}{% endif %}</span>
+    {% else %}
+    <div class="flex flex--row gap--small" style="align-items: baseline;">
+      <span class="title">{{ game.us.abbr }}</span>
+      <span class="value value--large value--tnums">{{ game.us.score }}-{{ game.them.score }}</span>
+      <span class="title">{{ game.them.abbr }}</span>
+    </div>
+    {% endif %}
+    {% if game.state == "pre" and game.us.probable %}
+    <span class="description text--center" data-clamp="2">{{ game.us.probable.name }} ({{ game.us.probable.line }}) vs {{ game.them.probable.name | default: "TBD" }}</span>
+    {% elsif game.state == "pre" and game.odds %}
+    <span class="description" data-clamp="1">{{ game.odds }}</span>
+    {% elsif game.bases %}
+    <span class="description" data-clamp="1">{% if game.bases.count %}{{ game.bases.count }}, {{ game.bases.outs }} out · {% endif %}on: {% if game.bases.first %}1st {% endif %}{% if game.bases.second %}2nd {% endif %}{% if game.bases.third %}3rd{% endif %}{% unless game.bases.first or game.bases.second or game.bases.third %}none{% endunless %}</span>
+    {% elsif game.situation %}
+    <span class="description text--center" data-clamp="1">{% if game.situation.possession %}{{ game.situation.possession }} · {% endif %}{{ game.situation.text }}</span>
+    {% endif %}
+  </div>
+  <div class="divider"></div>
+  {% endif %}
+
+  <table class="table table--xsmall">
+    <tbody>
+    {% for g in schedule_window limit: 6 %}
+      <tr>
+        <td><span class="label label--small">{{ g.label }}</span></td>
+        <td><span class="title title--small">{% if g.is_bye %}BYE{% else %}{{ g.home_away }} {% if g.opp_rank %}#{{ g.opp_rank }} {% endif %}{{ g.opp }}{% endif %}</span></td>
+        <td><span class="label label--small {% if g.is_focus %}label--inverted{% elsif g.outcome == 'W' %}label--outline{% endif %}">{{ g.result }}</span></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+
+  {% if standings %}
+  <div class="flex flex--row gap--xsmall" style="flex-wrap: wrap;">
+    {% for r in standings.rows limit: 5 %}
+    <span class="label label--small {% if r.is_us %}label--inverted{% else %}label--outline{% endif %}">{{ r.team }} {{ r.record }}</span>
+    {% endfor %}
+  </div>
+  {% endif %}
+</div>
+{% endif %}
+
+<div class="title_bar">
+  <span class="title">{{ team.short | default: title }}</span>
+  <span class="instance">{{ team.record }}</span>
+</div>

@@ -1,0 +1,21 @@
+{
+  "name": "trmnl-team-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "TRMNL plugin backend (Cloudflare Worker): schedule, live game, standings, injuries and news for any NFL, college football or MLB team.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "node --test",
+    "preview": "node scripts/preview.mjs",
+    "fixtures": "node scripts/capture-fixtures.js"
+  },
+  "devDependencies": {
+    "liquidjs": "^10.29.0",
+    "wrangler": "^4.139.0"
+  }
+}
